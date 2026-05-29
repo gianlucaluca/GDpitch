@@ -1,0 +1,472 @@
+[gd_scene format=3 uid="uid://bc8akj25hcmiy"]
+
+[ext_resource type="PackedScene" uid="uid://6o8sm5bti8d1" path="res://assets/ui/overlay.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://bg27d8sfehmr4" path="res://assets/player/player_25d.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://ivolxaqaaddk" path="res://assets/shadow/shadow_25d.tscn" id="3"]
+[ext_resource type="Script" uid="uid://cevosywpf4s37" path="res://addons/node25d/node_25d.gd" id="4"]
+[ext_resource type="Texture2D" uid="uid://cocwocceljq4g" path="res://assets/platform/textures/forty_five.png" id="6"]
+[ext_resource type="Script" uid="uid://dfccw78ewseq2" path="res://assets/platform/platform_sprite.gd" id="7"]
+[ext_resource type="Script" uid="uid://bkysllayipj26" path="res://addons/node25d/y_sort_25d.gd" id="8"]
+
+[sub_resource type="BoxShape3D" id="1"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="2"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="3"]
+size = Vector3(10, 1, 10)
+
+[node name="DemoScene" type="Node2D" unique_id=1994795552]
+
+[node name="Overlay" parent="." unique_id=1889235590 instance=ExtResource("1")]
+
+[node name="Player25D" parent="." unique_id=1465988320 instance=ExtResource("2")]
+z_index = -3956
+position = Vector2(0, -11.313708)
+
+[node name="Shadow25D" parent="." unique_id=629139592 instance=ExtResource("3")]
+visible = true
+z_index = -3958
+position = Vector2(0, 10.783379)
+spatial_position = Vector3(0, -0.4765625, 0)
+
+[node name="Platform0" type="Node2D" parent="." unique_id=700165103]
+z_index = -3952
+position = Vector2(-256, -113.137085)
+script = ExtResource("4")
+spatial_position = Vector3(-8, 5, 0)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform0" unique_id=792151220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 5, 0)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform0/PlatformMath" unique_id=946950779]
+shape = SubResource("1")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform0" unique_id=1757647186]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform1" type="Node2D" parent="." unique_id=956918279]
+z_index = -3954
+position = Vector2(-256, -339.41125)
+script = ExtResource("4")
+spatial_position = Vector3(-8, 5, -10)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform1" unique_id=1455228722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 5, -10)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform1/PlatformMath" unique_id=584989737]
+shape = SubResource("1")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform1" unique_id=865356531]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform2" type="Node2D" parent="." unique_id=1337736535]
+z_index = -3962
+position = Vector2(0, 22.627417)
+script = ExtResource("4")
+spatial_position = Vector3(0, -1, 0)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform2" unique_id=292738254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform2/PlatformMath" unique_id=1143660616]
+shape = SubResource("1")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform2" unique_id=1778282263]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform3" type="Node2D" parent="." unique_id=1629168394]
+z_index = -3960
+position = Vector2(320, 22.627417)
+script = ExtResource("4")
+spatial_position = Vector3(10, -1, 0)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform3" unique_id=556804416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -1, 0)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform3/PlatformMath" unique_id=290949918]
+shape = SubResource("1")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform3" unique_id=1731334613]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform4" type="Node2D" parent="." unique_id=900111538]
+z_index = -3966
+position = Vector2(0, -203.64676)
+script = ExtResource("4")
+spatial_position = Vector3(0, -1, -10)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform4" unique_id=1794712824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -10)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform4/PlatformMath" unique_id=2130796658]
+shape = SubResource("1")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform4" unique_id=1216021745]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform5" type="Node2D" parent="." unique_id=79927607]
+z_index = -3984
+position = Vector2(320, -113.137085)
+script = ExtResource("4")
+spatial_position = Vector3(10, -5, -10)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform5" unique_id=1898461958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -5, -10)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform5/PlatformMath" unique_id=682279176]
+shape = SubResource("1")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform5" unique_id=1921689429]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform6" type="Node2D" parent="." unique_id=1913334519]
+z_index = -3982
+position = Vector2(320, 113.137085)
+script = ExtResource("4")
+spatial_position = Vector3(10, -5, 0)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform6" unique_id=1609129911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -5, 0)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform6/PlatformMath" unique_id=680642386]
+shape = SubResource("1")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform6" unique_id=1700930027]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform7" type="Node2D" parent="." unique_id=1108218648]
+z_index = -3978
+position = Vector2(320, 339.41125)
+script = ExtResource("4")
+spatial_position = Vector3(10, -5, 10)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform7" unique_id=2098875312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -5, 10)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform7/PlatformMath" unique_id=858797656]
+shape = SubResource("2")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform7" unique_id=972836533]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform20" type="Node2D" parent="." unique_id=895788437]
+z_index = -3976
+position = Vector2(320, 565.6854)
+script = ExtResource("4")
+spatial_position = Vector3(10, -5, 20)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform20" unique_id=1987703428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -5, 20)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform20/PlatformMath" unique_id=1315095330]
+shape = SubResource("2")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform20" unique_id=1224084904]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform21" type="Node2D" parent="." unique_id=1861749588]
+z_index = -3972
+position = Vector2(320, 791.9596)
+script = ExtResource("4")
+spatial_position = Vector3(10, -5, 30)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform21" unique_id=651790555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -5, 30)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform21/PlatformMath" unique_id=1493299158]
+shape = SubResource("2")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform21" unique_id=815701168]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform22" type="Node2D" parent="." unique_id=1283258448]
+z_index = -3970
+position = Vector2(320, 1018.23376)
+script = ExtResource("4")
+spatial_position = Vector3(10, -5, 40)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform22" unique_id=436986597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -5, 40)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform22/PlatformMath" unique_id=1470189716]
+shape = SubResource("2")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform22" unique_id=820291614]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform9" type="Node2D" parent="." unique_id=1426744209]
+z_index = -3974
+position = Vector2(640, 339.41125)
+script = ExtResource("4")
+spatial_position = Vector3(20, -5, 10)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform9" unique_id=827673510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, -5, 10)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform9/PlatformMath" unique_id=187384512]
+shape = SubResource("3")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform9" unique_id=375973051]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform10" type="Node2D" parent="." unique_id=1090349816]
+z_index = -3994
+position = Vector2(896, 294.15643)
+script = ExtResource("4")
+spatial_position = Vector3(28, -10, 3)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform10" unique_id=811916106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, -10, 3)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform10/PlatformMath" unique_id=1605792091]
+shape = SubResource("3")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform10" unique_id=1503252625]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform11" type="Node2D" parent="." unique_id=604631801]
+z_index = -3992
+position = Vector2(896, 520.43054)
+script = ExtResource("4")
+spatial_position = Vector3(28, -10, 13)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform11" unique_id=1396873012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, -10, 13)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform11/PlatformMath" unique_id=1610037775]
+shape = SubResource("3")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform11" unique_id=1677657182]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform12" type="Node2D" parent="." unique_id=1333641135]
+z_index = -3988
+position = Vector2(896, 746.7048)
+script = ExtResource("4")
+spatial_position = Vector3(28, -10, 23)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform12" unique_id=491687506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, -10, 23)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform12/PlatformMath" unique_id=217108013]
+shape = SubResource("3")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform12" unique_id=1107581296]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform13" type="Node2D" parent="." unique_id=77999011]
+z_index = -3990
+position = Vector2(576, 746.7048)
+script = ExtResource("4")
+spatial_position = Vector3(18, -10, 23)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform13" unique_id=1456903078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, -10, 23)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform13/PlatformMath" unique_id=1547207985]
+shape = SubResource("3")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform13" unique_id=703660754]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform14" type="Node2D" parent="." unique_id=1832535662]
+z_index = -3996
+position = Vector2(256, 746.7048)
+script = ExtResource("4")
+spatial_position = Vector3(8, -10, 23)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform14" unique_id=1989975485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -10, 23)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform14/PlatformMath" unique_id=786888155]
+shape = SubResource("3")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform14" unique_id=734189127]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform15" type="Node2D" parent="." unique_id=796243223]
+z_index = -3998
+position = Vector2(-64, 746.7048)
+script = ExtResource("4")
+spatial_position = Vector3(-2, -10, 23)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform15" unique_id=1146786716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -10, 23)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform15/PlatformMath" unique_id=1351995867]
+shape = SubResource("3")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform15" unique_id=1094656255]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform23" type="Node2D" parent="." unique_id=515054606]
+z_index = -4000
+position = Vector2(-384, 746.7048)
+script = ExtResource("4")
+spatial_position = Vector3(-12, -10, 23)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform23" unique_id=1754178757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, -10, 23)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform23/PlatformMath" unique_id=547985564]
+shape = SubResource("3")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform23" unique_id=544984768]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform16" type="Node2D" parent="." unique_id=89968804]
+z_index = -3980
+position = Vector2(-320, 565.6854)
+script = ExtResource("4")
+spatial_position = Vector3(-10, -5, 20)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform16" unique_id=630200068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -5, 20)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform16/PlatformMath" unique_id=1747693694]
+shape = SubResource("3")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform16" unique_id=1860660245]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform19" type="Node2D" parent="." unique_id=586271228]
+z_index = -3986
+position = Vector2(-320, 339.41125)
+script = ExtResource("4")
+spatial_position = Vector3(-10, -5, 10)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform19" unique_id=1241688849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -5, 10)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform19/PlatformMath" unique_id=1797081148]
+shape = SubResource("3")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform19" unique_id=550283591]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform17" type="Node2D" parent="." unique_id=565876147]
+z_index = -3964
+position = Vector2(-480, 248.90158)
+script = ExtResource("4")
+spatial_position = Vector3(-15, -1, 10)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform17" unique_id=613410622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, -1, 10)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform17/PlatformMath" unique_id=108714368]
+shape = SubResource("3")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform17" unique_id=191886413]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="Platform18" type="Node2D" parent="." unique_id=1682365015]
+z_index = -3968
+position = Vector2(-480, 22.627417)
+script = ExtResource("4")
+spatial_position = Vector3(-15, -1, 0)
+
+[node name="PlatformMath" type="StaticBody3D" parent="Platform18" unique_id=1920880002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, -1, 0)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform18/PlatformMath" unique_id=674117464]
+shape = SubResource("3")
+
+[node name="PlatformSprite" type="Sprite2D" parent="Platform18" unique_id=64120454]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="YSort25D" type="Node" parent="." unique_id=138592475]
+script = ExtResource("8")
