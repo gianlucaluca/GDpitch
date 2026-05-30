@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://baf00q1o3fw75"]
+
+[ext_resource type="Script" uid="uid://bbaksy2ehl04y" path="res://battle.gd" id="1_6t8i5"]
+[ext_resource type="Script" uid="uid://bsundpkwicvde" path="res://player.gd" id="2_dw4jg"]
+[ext_resource type="Script" uid="uid://bimpwp62y5dds" path="res://health_node.gd" id="3_0npn6"]
+[ext_resource type="Texture2D" uid="uid://dnfxb5j0blseh" path="res://assets/player/textures/stand.png" id="4_6t8i5"]
+[ext_resource type="Script" uid="uid://ca7kb0smscprg" path="res://player_battlesprite.gd" id="5_6t8i5"]
+
+[node name="Main" type="Node2D" unique_id=768910444]
+script = ExtResource("1_6t8i5")
+
+[node name="Player" type="Node2D" parent="." unique_id=1200315722]
+script = ExtResource("2_dw4jg")
+
+[node name="HealthNode" type="Control" parent="Player" unique_id=664957389]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_0npn6")
+
+[node name="AttackNode" type="Control" parent="Player" unique_id=1513467969]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PlayerSprite" type="Sprite2D" parent="Player" unique_id=1411799828]
+z_index = 1
+position = Vector2(157, 409)
+scale = Vector2(4.967, 4)
+texture = ExtResource("4_6t8i5")
+offset = Vector2(0, 4)
+flip_h = true
+vframes = 5
+frame = 1
+script = ExtResource("5_6t8i5")
+
+[node name="PlayerGrid" type="GridContainer" parent="." unique_id=725046457]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="EnemyGrid" type="GridContainer" parent="." unique_id=1347626105]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BattleEnemy" type="Node2D" parent="." unique_id=695561086]
