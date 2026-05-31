@@ -8,7 +8,8 @@
 [ext_resource type="Script" uid="uid://10g4sk36e0ga" path="res://wordle_manager.gd" id="7_mhv3b"]
 [ext_resource type="Texture2D" uid="uid://ba1dgsptadsbx" path="res://assets/nonfreeImages/Game Boy Advance - Pokemon FireRed _ LeafGreen - Battle Effects - Battle Backgrounds.png" id="8_b5qiw"]
 [ext_resource type="Script" uid="uid://bpmbwsn8ltnb6" path="res://wordle_battle_ui.gd" id="8_mhv3b"]
-[ext_resource type="Texture2D" uid="uid://dwwxy6b1uv0yd" path="res://assets/nonfreeImages/dtchest.png" id="9_0b2p2"]
+[ext_resource type="Script" uid="uid://37bq3crccrvh" path="res://assets/enemy_sprite_container.gd" id="9_0b2p2"]
+[ext_resource type="Texture2D" uid="uid://brwp8bimc75uu" path="res://icon.webp" id="10_ct3t6"]
 
 [node name="Main" type="Node2D" unique_id=768910444]
 script = ExtResource("1_6t8i5")
@@ -26,7 +27,7 @@ scale = Vector2(2, 2)
 transform = Transform2D(2, 0, 0, 2, 0, 0)
 script = ExtResource("8_mhv3b")
 wordle_manager = NodePath("../WordleManager")
-enemy_sprite = NodePath("Decorations/EnemySprite")
+enemy_sprite = NodePath("Decorations/Enemy/EnemySprite")
 
 [node name="Root" type="VBoxContainer" parent="WordleBattleUI" unique_id=263404898]
 anchors_preset = -1
@@ -75,14 +76,6 @@ vframes = 5
 frame = 3
 script = ExtResource("5_6t8i5")
 
-[node name="EnemySprite" type="Sprite2D" parent="WordleBattleUI/Decorations" unique_id=648998079]
-top_level = true
-z_index = 100
-position = Vector2(649, 0)
-scale = Vector2(25, 25)
-texture = ExtResource("9_0b2p2")
-centered = false
-
 [node name="Background" type="Sprite2D" parent="WordleBattleUI/Decorations" unique_id=120722538]
 z_index = -4096
 texture_filter = 3
@@ -90,6 +83,18 @@ texture_repeat = 1
 position = Vector2(636.5, 327.5)
 scale = Vector2(5.4, 7)
 texture = ExtResource("8_b5qiw")
+
+[node name="Enemy" type="Node2D" parent="WordleBattleUI/Decorations" unique_id=228685740]
+z_index = 1
+script = ExtResource("9_0b2p2")
+target_size = Vector2(256, 256)
+
+[node name="EnemySprite" type="Sprite2D" parent="WordleBattleUI/Decorations/Enemy" unique_id=648998079]
+top_level = true
+z_index = 100
+position = Vector2(900, 150)
+texture = ExtResource("10_ct3t6")
+centered = false
 
 [node name="PlayerHPBar" type="ProgressBar" parent="WordleBattleUI" unique_id=386928510]
 modulate = Color(0, 0.7732724, 0, 1)

@@ -12,6 +12,7 @@ signal contact_made(enemy)
 @export var num_guesses: float = 5
 @export var num_chars: float = 5
 @export var battle_sprite: Sprite2D
+@export var parent_math: NpcMath25D
 
 var _word_index := 0
 
@@ -28,7 +29,7 @@ func get_prompt(word: String) -> String:
 	return word_prompts.get(word)
 	
 func _ready() -> void:
-	$"../Area3D".body_entered.connect(_on_body_entered)
+	parent_math.encounter_radius.body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):

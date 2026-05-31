@@ -19,6 +19,8 @@ const COLOR_FILLED   := Color("2e2e2e")
 @export var wordle_manager: WordleManager
 @export var enemy_sprite: Sprite2D
 
+var _input_locked := false
+
 # [row][col] → Panel node
 var tiles: Array[Array] = []
 # letter → Button node
@@ -42,11 +44,9 @@ func _ready() -> void:
 	set_process_unhandled_key_input(true)
 
 func setup() -> void:
+	_input_locked = true
 	WORD_LENGTH = wordle_manager.word_length
 	MAX_GUESSES = wordle_manager.max_guesses
-	print(enemy_sprite.get_texture())
-	enemy_sprite.set_texture(wordle_manager.enemy_sprite.get_texture())
-	print(enemy_sprite.get_texture())
 	for child in tile_grid.get_children():
 		child.queue_free()
 	tiles.clear()
@@ -58,10 +58,15 @@ func setup() -> void:
 	var bg := $TextBG
 	bg.position = $Root.position
 	bg.size = $Root.size
+	enemy_sprite.set_texture(wordle_manager.enemy_sprite.get_texture())
+	$Decorations/Enemy.fit_child()
+	_input_locked = false
 
 # ── Input ────────────────────────────────────────────────
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if _input_locked:
+		return
 	if not event is InputEventKey or not event.pressed:
 		return
 	if event.keycode == KEY_ENTER:
@@ -89,9 +94,14 @@ func _on_key_pressed(letter: String) -> void:
 
 
 func _submit() -> void:
+	_input_locked = true
 	var ok := wordle_manager.submit_guess()
 	if not ok:
 		_shake_row(wordle_manager.current_row)
+		_input_locked = false
+
+func unlock_input() -> void:
+	_input_locked = false
 
 
 # ── Tile building ────────────────────────────────────────
@@ -151,6 +161,8 @@ func _make_key(letter: String) -> Button:
 
 func _sync_current_row() -> void:
 	var r: int = wordle_manager.current_row
+	if r >= tiles.size():
+		return
 	var guess: Array = wordle_manager.current_guess
 	for c in WORD_LENGTH:
 		var lbl := _get_tile_label(tiles[r][c])
@@ -160,6 +172,7 @@ func _sync_current_row() -> void:
 
 
 func _on_guess_evaluated(results: Array) -> void:
+	_input_locked = true
 	# results is Array[WordleManager.LetterResult], already committed to manager
 	var r : int = wordle_manager.current_row - 1
 	var guess := wordle_manager.guesses[r]
@@ -232,3 +245,4 @@ func show_enemy_reveal(pos: int, letter: String, damage: float) -> void:
 		if _get_tile_label(panel).text == "":
 			_set_tile_color(panel, Color("2a3a2a"))
 			break
+	

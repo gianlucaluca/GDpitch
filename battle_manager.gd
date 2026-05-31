@@ -71,6 +71,7 @@ func _enemy_turn() -> void:
 		await get_tree().create_timer(3).timeout
 		wordle_ui.show_banner("You lost...")
 		battle_ended.emit(false)
+	wordle_ui.unlock_input()
 
 
 func _on_word_solved() -> void:

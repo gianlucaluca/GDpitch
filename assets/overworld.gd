@@ -35,7 +35,6 @@ func _on_battle_finished(player_won: bool) -> void:
 	get_tree().paused = false  # unpause
 	if player_won:
 		print("won! nice work")
-		_defeated_enemy.emit_signal("was_defeated")
 	else:
 		print("yikers")
 	await TransitionLayer.fade_in()
@@ -43,7 +42,7 @@ func _on_battle_finished(player_won: bool) -> void:
 	_player_instance.set_process_unhandled_input(true)
 
 
-func _on_item_data_picked_up(item: Variant) -> void:
-	$Player25D/PlayerData.max_hp += 50
+func _on_item_data_picked_up(item: ItemData) -> void:
+	$Player25D/PlayerData.max_hp += item.amountHealed
 	$Player25D/PlayerData.curr_hp = $Player25D/PlayerData.max_hp
-	print("+50 hp")
+	print("item collected")

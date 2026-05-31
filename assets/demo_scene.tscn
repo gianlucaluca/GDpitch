@@ -9,11 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://cocwocceljq4g" path="res://assets/platform/textures/forty_five.png" id="6"]
 [ext_resource type="Script" uid="uid://dfccw78ewseq2" path="res://assets/platform/platform_sprite.gd" id="7"]
 [ext_resource type="Script" uid="uid://bkysllayipj26" path="res://addons/node25d/y_sort_25d.gd" id="8"]
-[ext_resource type="Texture2D" uid="uid://dnfxb5j0blseh" path="res://assets/player/textures/stand.png" id="8_ewf75"]
-[ext_resource type="Script" uid="uid://ca7kb0smscprg" path="res://player_battlesprite.gd" id="9_5a1lb"]
 [ext_resource type="Script" uid="uid://dnylcms377ao3" path="res://assets/npc_math_25d.gd" id="10_5a1lb"]
 [ext_resource type="Texture2D" uid="uid://c5h1p1hgamk2t" path="res://assets/nonfreeImages/MINESWEEPER_SMILEY.png" id="11_234ca"]
 [ext_resource type="Script" uid="uid://bidw47a1dn8yb" path="res://assets/enemy.gd" id="12_yxyjp"]
+[ext_resource type="Texture2D" uid="uid://cjj5ok18hidt2" path="res://assets/nonfreeImages/stolenSlime.png" id="13_m3xyj"]
 [ext_resource type="Script" uid="uid://dgskb1s4sym8n" path="res://assets/item_math_25d.gd" id="14_v6r1c"]
 [ext_resource type="Texture2D" uid="uid://dwwxy6b1uv0yd" path="res://assets/nonfreeImages/dtchest.png" id="15_ev2dk"]
 [ext_resource type="Script" uid="uid://due1fxn7y7h3" path="res://assets/item_sprite.gd" id="16_m3xyj"]
@@ -45,7 +44,7 @@ However, everything is in Spanish - use the given prompts to help you expand you
 If you're struggling, you can explore and maybe find some hidden items along the way..."
 
 [node name="Player25D" parent="." unique_id=1465988320 instance=ExtResource("2")]
-z_index = -3972
+z_index = -3988
 position = Vector2(0, -11.313708)
 scale = Vector2(2, 2)
 
@@ -65,7 +64,7 @@ script = ExtResource("4_68kri")
 
 [node name="Shadow25D" parent="." unique_id=629139592 instance=ExtResource("3")]
 visible = true
-z_index = -3974
+z_index = -3990
 position = Vector2(0, 10.783379)
 scale = Vector2(2, 2)
 spatial_position = Vector3(0, -0.4765625, 0)
@@ -78,7 +77,7 @@ position = Vector2(0, 10)
 scale = Vector2(0.52, 0.52)
 
 [node name="Platform0" type="Node2D" parent="." unique_id=700165103]
-z_index = -3968
+z_index = -3984
 position = Vector2(-256, -113.137085)
 script = ExtResource("4")
 spatial_position = Vector3(-8, 5, 0)
@@ -97,7 +96,7 @@ texture = ExtResource("6")
 script = ExtResource("7")
 
 [node name="Platform1" type="Node2D" parent="." unique_id=956918279]
-z_index = -3970
+z_index = -3986
 position = Vector2(-256, -339.41125)
 script = ExtResource("4")
 spatial_position = Vector3(-8, 5, -10)
@@ -135,7 +134,7 @@ texture = ExtResource("6")
 script = ExtResource("7")
 
 [node name="Platform3" type="Node2D" parent="." unique_id=1629168394]
-z_index = -3992
+z_index = -3994
 position = Vector2(320, 22.627417)
 script = ExtResource("4")
 spatial_position = Vector3(10, -1, 0)
@@ -152,6 +151,9 @@ shape = SubResource("1")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("6")
 script = ExtResource("7")
+
+[node name="YSort25D" type="Node" parent="." unique_id=138592475]
+script = ExtResource("8")
 
 [node name="mainFloor" type="Node2D" parent="." unique_id=900111538]
 z_index = -3998
@@ -172,195 +174,192 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("6")
 script = ExtResource("7")
 
-[node name="Platform5" type="Node2D" parent="." unique_id=79927607]
-z_index = -4000
-position = Vector2(320, -113.137085)
-script = ExtResource("4")
-spatial_position = Vector3(10, -5, -10)
-
-[node name="PlatformMath" type="StaticBody3D" parent="Platform5" unique_id=1898461958]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -5, -10)
-collision_layer = 1048575
-collision_mask = 1048575
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform5/PlatformMath" unique_id=682279176]
-shape = SubResource("1")
-
-[node name="PlatformSprite" type="Sprite2D" parent="Platform5" unique_id=1921689429]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("6")
-script = ExtResource("7")
-
-[node name="YSort25D" type="Node" parent="." unique_id=138592475]
-script = ExtResource("8")
-
-[node name="mainFloor2" type="Node2D" parent="." unique_id=931683551]
-z_index = -3990
-position = Vector2(640, -203.64676)
+[node name="mainFloor2" type="Node2D" parent="mainFloor" unique_id=931683551]
+z_index = -3994
+position = Vector2(640, 0)
 script = ExtResource("4")
 spatial_position = Vector3(20, -1, -10)
 
-[node name="PlatformMath" type="StaticBody3D" parent="mainFloor2" unique_id=1185037678]
+[node name="PlatformMath" type="StaticBody3D" parent="mainFloor/mainFloor2" unique_id=1185037678]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, -1, -10)
 collision_layer = 1048575
 collision_mask = 1048575
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor2/PlatformMath" unique_id=733165392]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor/mainFloor2/PlatformMath" unique_id=733165392]
 shape = SubResource("1")
 
-[node name="PlatformSprite" type="Sprite2D" parent="mainFloor2" unique_id=2065988326]
+[node name="PlatformSprite" type="Sprite2D" parent="mainFloor/mainFloor2" unique_id=2065988326]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("6")
 script = ExtResource("7")
 
-[node name="mainFloor3" type="Node2D" parent="." unique_id=862965085]
-z_index = -3994
-position = Vector2(320, -203.64676)
+[node name="mainFloor3" type="Node2D" parent="mainFloor/mainFloor2" unique_id=862965085]
+z_index = -3996
+position = Vector2(-320, 0)
 script = ExtResource("4")
 spatial_position = Vector3(10, -1, -10)
 
-[node name="PlatformMath" type="StaticBody3D" parent="mainFloor3" unique_id=1509189112]
+[node name="PlatformMath" type="StaticBody3D" parent="mainFloor/mainFloor2/mainFloor3" unique_id=1509189112]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -1, -10)
 collision_layer = 1048575
 collision_mask = 1048575
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor3/PlatformMath" unique_id=1044909107]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor/mainFloor2/mainFloor3/PlatformMath" unique_id=1044909107]
 shape = SubResource("1")
 
-[node name="PlatformSprite" type="Sprite2D" parent="mainFloor3" unique_id=400981152]
+[node name="PlatformSprite" type="Sprite2D" parent="mainFloor/mainFloor2/mainFloor3" unique_id=400981152]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("6")
 script = ExtResource("7")
 
-[node name="mainFloor4" type="Node2D" parent="." unique_id=207630340]
-z_index = -3986
-position = Vector2(960, -203.64676)
+[node name="mainFloor4" type="Node2D" parent="mainFloor/mainFloor2" unique_id=207630340]
+z_index = -3988
+position = Vector2(320, 0)
 script = ExtResource("4")
 spatial_position = Vector3(30, -1, -10)
 
-[node name="PlatformMath" type="StaticBody3D" parent="mainFloor4" unique_id=1188457834]
+[node name="PlatformMath" type="StaticBody3D" parent="mainFloor/mainFloor2/mainFloor4" unique_id=1188457834]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -1, -10)
 collision_layer = 1048575
 collision_mask = 1048575
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor4/PlatformMath" unique_id=1763154219]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor/mainFloor2/mainFloor4/PlatformMath" unique_id=1763154219]
 shape = SubResource("1")
 
-[node name="PlatformSprite" type="Sprite2D" parent="mainFloor4" unique_id=271718521]
+[node name="PlatformSprite" type="Sprite2D" parent="mainFloor/mainFloor2/mainFloor4" unique_id=271718521]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("6")
 script = ExtResource("7")
 
-[node name="mainFloor5" type="Node2D" parent="." unique_id=856854629]
-z_index = -3982
-position = Vector2(1280, -203.64676)
+[node name="mainFloor5" type="Node2D" parent="mainFloor/mainFloor2" unique_id=856854629]
+z_index = -3984
+position = Vector2(640, 0)
 script = ExtResource("4")
 spatial_position = Vector3(40, -1, -10)
 
-[node name="PlatformMath" type="StaticBody3D" parent="mainFloor5" unique_id=1557953026]
+[node name="PlatformMath" type="StaticBody3D" parent="mainFloor/mainFloor2/mainFloor5" unique_id=1557953026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -1, -10)
 collision_layer = 1048575
 collision_mask = 1048575
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor5/PlatformMath" unique_id=2094281302]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor/mainFloor2/mainFloor5/PlatformMath" unique_id=2094281302]
 shape = SubResource("1")
 
-[node name="PlatformSprite" type="Sprite2D" parent="mainFloor5" unique_id=1494896839]
+[node name="PlatformSprite" type="Sprite2D" parent="mainFloor/mainFloor2/mainFloor5" unique_id=1494896839]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("6")
 script = ExtResource("7")
 
-[node name="mainFloor6" type="Node2D" parent="." unique_id=1461794423]
-z_index = -3978
-position = Vector2(1600, -203.64676)
+[node name="mainFloor6" type="Node2D" parent="mainFloor/mainFloor2" unique_id=1461794423]
+z_index = -3980
+position = Vector2(960, 0)
 script = ExtResource("4")
 spatial_position = Vector3(50, -1, -10)
 
-[node name="PlatformMath" type="StaticBody3D" parent="mainFloor6" unique_id=874813002]
+[node name="PlatformMath" type="StaticBody3D" parent="mainFloor/mainFloor2/mainFloor6" unique_id=874813002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, -1, -10)
 collision_layer = 1048575
 collision_mask = 1048575
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor6/PlatformMath" unique_id=545419391]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor/mainFloor2/mainFloor6/PlatformMath" unique_id=545419391]
 shape = SubResource("1")
 
-[node name="PlatformSprite" type="Sprite2D" parent="mainFloor6" unique_id=1889010089]
+[node name="PlatformSprite" type="Sprite2D" parent="mainFloor/mainFloor2/mainFloor6" unique_id=1889010089]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("6")
 script = ExtResource("7")
 
-[node name="mainFloor7" type="Node2D" parent="." unique_id=135230818]
-z_index = -3988
-position = Vector2(640, 22.627417)
+[node name="mainFloor7" type="Node2D" parent="mainFloor/mainFloor2" unique_id=135230818]
+z_index = -3990
+position = Vector2(0, 226.27417)
 script = ExtResource("4")
 spatial_position = Vector3(20, -1, 0)
 
-[node name="PlatformMath" type="StaticBody3D" parent="mainFloor7" unique_id=1451395800]
+[node name="PlatformMath" type="StaticBody3D" parent="mainFloor/mainFloor2/mainFloor7" unique_id=1451395800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, -1, 0)
 collision_layer = 1048575
 collision_mask = 1048575
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor7/PlatformMath" unique_id=795980910]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor/mainFloor2/mainFloor7/PlatformMath" unique_id=795980910]
 shape = SubResource("1")
 
-[node name="PlatformSprite" type="Sprite2D" parent="mainFloor7" unique_id=1178271770]
+[node name="PlatformSprite" type="Sprite2D" parent="mainFloor/mainFloor2/mainFloor7" unique_id=1178271770]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("6")
 script = ExtResource("7")
 
-[node name="mainFloor8" type="Node2D" parent="." unique_id=592412486]
-z_index = -3984
-position = Vector2(960, 22.627417)
+[node name="mainFloor8" type="Node2D" parent="mainFloor/mainFloor2" unique_id=592412486]
+z_index = -3986
+position = Vector2(320, 226.27417)
 script = ExtResource("4")
 spatial_position = Vector3(30, -1, 0)
 
-[node name="PlatformMath" type="StaticBody3D" parent="mainFloor8" unique_id=1814771900]
+[node name="PlatformMath" type="StaticBody3D" parent="mainFloor/mainFloor2/mainFloor8" unique_id=1814771900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -1, 0)
 collision_layer = 1048575
 collision_mask = 1048575
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor8/PlatformMath" unique_id=1943904681]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor/mainFloor2/mainFloor8/PlatformMath" unique_id=1943904681]
 shape = SubResource("1")
 
-[node name="PlatformSprite" type="Sprite2D" parent="mainFloor8" unique_id=1047886207]
+[node name="PlatformSprite" type="Sprite2D" parent="mainFloor/mainFloor2/mainFloor8" unique_id=1047886207]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("6")
 script = ExtResource("7")
 
-[node name="mainFloor9" type="Node2D" parent="." unique_id=164508218]
-z_index = -3980
-position = Vector2(1280, 22.627417)
+[node name="mainFloor9" type="Node2D" parent="mainFloor/mainFloor2" unique_id=164508218]
+z_index = -3978
+position = Vector2(640, 226.27417)
 script = ExtResource("4")
 spatial_position = Vector3(40, -1, 0)
 
-[node name="PlatformMath" type="StaticBody3D" parent="mainFloor9" unique_id=62787166]
+[node name="PlatformMath" type="StaticBody3D" parent="mainFloor/mainFloor2/mainFloor9" unique_id=62787166]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -1, 0)
 collision_layer = 1048575
 collision_mask = 1048575
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor9/PlatformMath" unique_id=521087790]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor/mainFloor2/mainFloor9/PlatformMath" unique_id=521087790]
 shape = SubResource("1")
 
-[node name="PlatformSprite" type="Sprite2D" parent="mainFloor9" unique_id=1013336324]
+[node name="PlatformSprite" type="Sprite2D" parent="mainFloor/mainFloor2/mainFloor9" unique_id=1013336324]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("6")
 script = ExtResource("7")
 
-[node name="mainFloor10" type="Node2D" parent="." unique_id=672024679]
+[node name="mainFloor10" type="Node2D" parent="mainFloor/mainFloor2" unique_id=672024679]
 z_index = -3976
-position = Vector2(1600, 22.627417)
+position = Vector2(960, 226.27417)
 script = ExtResource("4")
 spatial_position = Vector3(50, -1, 0)
 
-[node name="PlatformMath" type="StaticBody3D" parent="mainFloor10" unique_id=391643157]
+[node name="PlatformMath" type="StaticBody3D" parent="mainFloor/mainFloor2/mainFloor10" unique_id=391643157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, -1, 0)
 collision_layer = 1048575
 collision_mask = 1048575
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor10/PlatformMath" unique_id=2001956791]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor/mainFloor2/mainFloor10/PlatformMath" unique_id=2001956791]
 shape = SubResource("1")
 
-[node name="PlatformSprite" type="Sprite2D" parent="mainFloor10" unique_id=231888183]
+[node name="PlatformSprite" type="Sprite2D" parent="mainFloor/mainFloor2/mainFloor10" unique_id=231888183]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="mainFloor10" type="Node2D" parent="mainFloor/mainFloor2/mainFloor10" unique_id=931938052]
+z_index = -3976
+position = Vector2(0, 5.722046e-06)
+script = ExtResource("4")
+spatial_position = Vector3(50, -1, 0)
+
+[node name="PlatformMath" type="StaticBody3D" parent="mainFloor/mainFloor2/mainFloor10/mainFloor10" unique_id=2032162163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, -1, 0)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor/mainFloor2/mainFloor10/mainFloor10/PlatformMath" unique_id=1272913695]
+shape = SubResource("1")
+
+[node name="PlatformSprite" type="Sprite2D" parent="mainFloor/mainFloor2/mainFloor10/mainFloor10" unique_id=16525741]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("6")
 script = ExtResource("7")
@@ -374,33 +373,35 @@ script = ExtResource("4")
 spatial_position = Vector3(8, 0.1, -10)
 metadata/_custom_type_script = "uid://cevosywpf4s37"
 
-[node name="npcMath25D" type="CharacterBody3D" parent="Enemies/npcNode25D" unique_id=630144326]
+[node name="npcMath25D" type="CharacterBody3D" parent="Enemies/npcNode25D" unique_id=630144326 node_paths=PackedStringArray("encounter_radius")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.1, -10)
 script = ExtResource("10_5a1lb")
+encounter_radius = NodePath("Area3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/npcNode25D/npcMath25D" unique_id=81293003]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 shape = SubResource("BoxShape3D_wjc5r")
 
+[node name="Area3D" type="Area3D" parent="Enemies/npcNode25D/npcMath25D" unique_id=877137505]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -0.25855637, 0.9985255, -0.010791779)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/npcNode25D/npcMath25D/Area3D" unique_id=1041133895]
+shape = SubResource("BoxShape3D_yxyjp")
+
 [node name="smileySprite" type="Sprite2D" parent="Enemies/npcNode25D" unique_id=1981874069]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("11_234ca")
 
-[node name="EnemyData" type="Node" parent="Enemies/npcNode25D" unique_id=2098366170 node_paths=PackedStringArray("battle_sprite")]
+[node name="EnemyData" type="Node" parent="Enemies/npcNode25D" unique_id=2098366170 node_paths=PackedStringArray("battle_sprite", "parent_math")]
 script = ExtResource("12_yxyjp")
-battle_words = Array[String](["holas", "rojos"])
+battle_words = Array[String](["fruta", "libro"])
 word_prompts = {
-"holas": "A greeting (plural)",
-"rojos": "The color red"
+"fruta": "A type of food that is usually grown and sweet.",
+"libro": "A large grouping of text that is usually read."
 }
 num_guesses = 3.0
 battle_sprite = NodePath("../smileySprite")
-
-[node name="Area3D" type="Area3D" parent="Enemies/npcNode25D" unique_id=877137505]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 7.7414436, 1.0985255, -10.010792)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/npcNode25D/Area3D" unique_id=1041133895]
-shape = SubResource("BoxShape3D_yxyjp")
+parent_math = NodePath("../npcMath25D")
 
 [node name="npcNode25D2" type="Node2D" parent="Enemies" unique_id=385705720]
 z_index = -3972
@@ -409,26 +410,20 @@ script = ExtResource("4")
 spatial_position = Vector3(20, 0.1, -10)
 metadata/_custom_type_script = "uid://cevosywpf4s37"
 
-[node name="npcMath25D" type="CharacterBody3D" parent="Enemies/npcNode25D2" unique_id=1659490810]
+[node name="npcMath25D" type="CharacterBody3D" parent="Enemies/npcNode25D2" unique_id=1659490810 node_paths=PackedStringArray("encounter_radius")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, -10)
 script = ExtResource("10_5a1lb")
+encounter_radius = NodePath("../Area3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/npcNode25D2/npcMath25D" unique_id=1301510201]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 shape = SubResource("BoxShape3D_wjc5r")
 
-[node name="npcSprite" type="Sprite2D" parent="Enemies/npcNode25D2" unique_id=1159477938]
-z_index = 1
-position = Vector2(-65, -43.68629)
-scale = Vector2(2, 1.61)
-texture = ExtResource("8_ewf75")
-centered = false
-flip_h = true
-vframes = 5
-frame = 1
-script = ExtResource("9_5a1lb")
+[node name="slimeSprite" type="Sprite2D" parent="Enemies/npcNode25D2" unique_id=1830379501]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("13_m3xyj")
 
-[node name="EnemyData" type="Node" parent="Enemies/npcNode25D2" unique_id=1006622561]
+[node name="EnemyData" type="Node" parent="Enemies/npcNode25D2" unique_id=1006622561 node_paths=PackedStringArray("battle_sprite", "parent_math")]
 script = ExtResource("12_yxyjp")
 battle_words = Array[String](["pregunta", "perfecto", "cuaderno"])
 word_prompts = {
@@ -438,12 +433,56 @@ word_prompts = {
 }
 max_hp = 200.0
 attack_damage = 10.0
-reveal_damage = 5.0
+reveal_damage = 15.0
+num_chars = 8.0
+battle_sprite = NodePath("../slimeSprite")
+parent_math = NodePath("../npcMath25D")
 
 [node name="Area3D" type="Area3D" parent="Enemies/npcNode25D2" unique_id=1228340322]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 20.132929, 1.0985255, -10.010792)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/npcNode25D2/Area3D" unique_id=1200241932]
+shape = SubResource("BoxShape3D_yxyjp")
+
+[node name="finalEnemy" type="Node2D" parent="Enemies" unique_id=924689030]
+z_index = -3972
+position = Vector2(2880, -115.399826)
+script = ExtResource("4")
+spatial_position = Vector3(90, 0.1, -5)
+metadata/_custom_type_script = "uid://cevosywpf4s37"
+
+[node name="npcMath25D" type="CharacterBody3D" parent="Enemies/finalEnemy" unique_id=724206170 node_paths=PackedStringArray("encounter_radius")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 0.1, -5)
+script = ExtResource("10_5a1lb")
+encounter_radius = NodePath("../Area3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/finalEnemy/npcMath25D" unique_id=427134690]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+shape = SubResource("BoxShape3D_wjc5r")
+
+[node name="finalSprite" type="Sprite2D" parent="Enemies/finalEnemy" unique_id=1570877957]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("13_m3xyj")
+
+[node name="EnemyData" type="Node" parent="Enemies/finalEnemy" unique_id=2035928076 node_paths=PackedStringArray("battle_sprite", "parent_math")]
+script = ExtResource("12_yxyjp")
+battle_words = Array[String](["pregunta", "perfecto", "cuaderno"])
+word_prompts = {
+"cuaderno": "Collection of papers people write in",
+"perfecto": "Something done with 0 errors",
+"pregunta": "Can I ask you a __?"
+}
+max_hp = 200.0
+attack_damage = 10.0
+reveal_damage = 15.0
+num_chars = 8.0
+battle_sprite = NodePath("../finalSprite")
+parent_math = NodePath("../npcMath25D")
+
+[node name="Area3D" type="Area3D" parent="Enemies/finalEnemy" unique_id=1613993173]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 20.132929, 1.0985255, -10.010792)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/finalEnemy/Area3D" unique_id=693899235]
 shape = SubResource("BoxShape3D_yxyjp")
 
 [node name="Items" type="Node" parent="." unique_id=1559603770]
@@ -477,8 +516,117 @@ script = ExtResource("16_m3xyj")
 [node name="ItemData" type="Node" parent="Items/itemNode25D" unique_id=97347142]
 script = ExtResource("16_nvsi0")
 
+[node name="itemNode25D2" type="Node2D" parent="Items" unique_id=437496746]
+z_index = -3972
+position = Vector2(800, 995.6063)
+script = ExtResource("4")
+spatial_position = Vector3(25, 1, 45)
+metadata/_custom_type_script = "uid://cevosywpf4s37"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Items/itemNode25D2" unique_id=1540814796]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 25, 1, 45)
+script = ExtResource("14_v6r1c")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Items/itemNode25D2/StaticBody3D" unique_id=1410034678]
+shape = SubResource("BoxShape3D_68kri")
+
+[node name="Area3D" type="Area3D" parent="Items/itemNode25D2/StaticBody3D" unique_id=1833336000]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Items/itemNode25D2/StaticBody3D/Area3D" unique_id=1815731549]
+shape = SubResource("BoxShape3D_yxyjp")
+
+[node name="itemSprite" type="Sprite2D" parent="Items/itemNode25D2" unique_id=127888844]
+z_index = 1
+scale = Vector2(3, 3)
+texture = ExtResource("15_ev2dk")
+script = ExtResource("16_m3xyj")
+
+[node name="ItemData" type="Node" parent="Items/itemNode25D2" unique_id=1659507562]
+script = ExtResource("16_nvsi0")
+amountHealed = 50.0
+message = "You picked up a fruit! Legend says, they call it \"fruta\""
+
+[node name="mainFloor11" type="Node2D" parent="." unique_id=1411135497]
+z_index = -3992
+position = Vector2(800, 339.41125)
+script = ExtResource("4")
+spatial_position = Vector3(25, -1, 14)
+
+[node name="PlatformMath" type="StaticBody3D" parent="mainFloor11" unique_id=1362529504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, -1, 14)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor11/PlatformMath" unique_id=1007409119]
+shape = SubResource("1")
+
+[node name="PlatformSprite" type="Sprite2D" parent="mainFloor11" unique_id=1404286856]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="mainFloor11" type="Node2D" parent="mainFloor11" unique_id=981649155]
+z_index = -3976
+position = Vector2(-160, 316.78387)
+script = ExtResource("4")
+spatial_position = Vector3(20, -1, 28)
+
+[node name="PlatformMath" type="StaticBody3D" parent="mainFloor11/mainFloor11" unique_id=1553610947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, -1, 28)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor11/mainFloor11/PlatformMath" unique_id=732039623]
+shape = SubResource("1")
+
+[node name="PlatformSprite" type="Sprite2D" parent="mainFloor11/mainFloor11" unique_id=6159949]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="mainFloor12" type="Node2D" parent="mainFloor11" unique_id=1192388454]
+z_index = -3976
+position = Vector2(0, 656.1951)
+script = ExtResource("4")
+spatial_position = Vector3(25, -1, 43)
+
+[node name="PlatformMath" type="StaticBody3D" parent="mainFloor11/mainFloor12" unique_id=558640244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, -1, 43)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor11/mainFloor12/PlatformMath" unique_id=822607844]
+shape = SubResource("1")
+
+[node name="PlatformSprite" type="Sprite2D" parent="mainFloor11/mainFloor12" unique_id=1701332690]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="BIGPLATFORM" type="Node2D" parent="." unique_id=629580508]
+z_index = -4000
+position = Vector2(2880, 0)
+script = ExtResource("4")
+spatial_position = Vector3(90, -5, -5)
+
+[node name="PlatformMath" type="StaticBody3D" parent="BIGPLATFORM" unique_id=976660914]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 90, -5, -5)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BIGPLATFORM/PlatformMath" unique_id=58262675]
+shape = SubResource("1")
+
+[node name="PlatformSprite" type="Sprite2D" parent="BIGPLATFORM" unique_id=1953799561]
+scale = Vector2(4, 4)
+texture = ExtResource("6")
+script = ExtResource("7")
+
 [connection signal="picked_up" from="Items/itemNode25D/ItemData" to="." method="_on_item_data_picked_up"]
 [connection signal="picked_up" from="Items/itemNode25D/ItemData" to="Items/itemNode25D/itemSprite" method="_on_item_data_picked_up"]
+[connection signal="picked_up" from="Items/itemNode25D2/ItemData" to="." method="_on_item_data_picked_up"]
+[connection signal="picked_up" from="Items/itemNode25D2/ItemData" to="Items/itemNode25D2/itemSprite" method="_on_item_data_picked_up"]
 
 [editable path="Overlay"]
 [editable path="Player25D"]
