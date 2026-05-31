@@ -13,10 +13,12 @@
 [ext_resource type="Texture2D" uid="uid://c5h1p1hgamk2t" path="res://assets/nonfreeImages/MINESWEEPER_SMILEY.png" id="11_234ca"]
 [ext_resource type="Script" uid="uid://bidw47a1dn8yb" path="res://assets/enemy.gd" id="12_yxyjp"]
 [ext_resource type="Texture2D" uid="uid://cjj5ok18hidt2" path="res://assets/nonfreeImages/stolenSlime.png" id="13_m3xyj"]
+[ext_resource type="Texture2D" uid="uid://bsgplpoif11uf" path="res://assets/nonfreeImages/SNES - EarthBound - Enemies & Bosses - Bosses.png" id="14_4s0j7"]
 [ext_resource type="Script" uid="uid://dgskb1s4sym8n" path="res://assets/item_math_25d.gd" id="14_v6r1c"]
 [ext_resource type="Texture2D" uid="uid://dwwxy6b1uv0yd" path="res://assets/nonfreeImages/dtchest.png" id="15_ev2dk"]
 [ext_resource type="Script" uid="uid://due1fxn7y7h3" path="res://assets/item_sprite.gd" id="16_m3xyj"]
 [ext_resource type="Script" uid="uid://bl6jxpp7b1uj3" path="res://assets/item.gd" id="16_nvsi0"]
+[ext_resource type="Script" uid="uid://cbvoow7o52jov" path="res://assets/itemMessage.gd" id="18_234ca"]
 
 [sub_resource type="BoxShape3D" id="1"]
 size = Vector3(10, 1, 10)
@@ -368,13 +370,14 @@ script = ExtResource("7")
 
 [node name="npcNode25D" type="Node2D" parent="Enemies" unique_id=661196238]
 z_index = -3972
-position = Vector2(256, -228.53691)
+position = Vector2(640, -115.399826)
+scale = Vector2(4, 4)
 script = ExtResource("4")
-spatial_position = Vector3(8, 0.1, -10)
+spatial_position = Vector3(20, 0.1, -5)
 metadata/_custom_type_script = "uid://cevosywpf4s37"
 
 [node name="npcMath25D" type="CharacterBody3D" parent="Enemies/npcNode25D" unique_id=630144326 node_paths=PackedStringArray("encounter_radius")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.1, -10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, -5)
 script = ExtResource("10_5a1lb")
 encounter_radius = NodePath("Area3D")
 
@@ -383,7 +386,7 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 shape = SubResource("BoxShape3D_wjc5r")
 
 [node name="Area3D" type="Area3D" parent="Enemies/npcNode25D/npcMath25D" unique_id=877137505]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -0.25855637, 0.9985255, -0.010791779)
+transform = Transform3D(19, 0, 0, 0, 19, 0, 0, 0, 19, -0.25855637, 0.9985255, -0.010791779)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/npcNode25D/npcMath25D/Area3D" unique_id=1041133895]
 shape = SubResource("BoxShape3D_yxyjp")
@@ -394,10 +397,12 @@ texture = ExtResource("11_234ca")
 
 [node name="EnemyData" type="Node" parent="Enemies/npcNode25D" unique_id=2098366170 node_paths=PackedStringArray("battle_sprite", "parent_math")]
 script = ExtResource("12_yxyjp")
-battle_words = Array[String](["fruta", "libro"])
+battle_words = Array[String](["fruta", "libro", "torta", "comer"])
 word_prompts = {
+"comer": "I'm hungry! Can you finish the battle?",
 "fruta": "A type of food that is usually grown and sweet.",
-"libro": "A large grouping of text that is usually read."
+"libro": "Something you read that's either hardcover or paperback.",
+"torta": "A pastry perfect for birthdays."
 }
 num_guesses = 3.0
 battle_sprite = NodePath("../smileySprite")
@@ -405,19 +410,26 @@ parent_math = NodePath("../npcMath25D")
 
 [node name="npcNode25D2" type="Node2D" parent="Enemies" unique_id=385705720]
 z_index = -3972
-position = Vector2(640, -228.53691)
+position = Vector2(1440, -115.399826)
+scale = Vector2(2, 2)
 script = ExtResource("4")
-spatial_position = Vector3(20, 0.1, -10)
+spatial_position = Vector3(45, 0.1, -5)
 metadata/_custom_type_script = "uid://cevosywpf4s37"
 
 [node name="npcMath25D" type="CharacterBody3D" parent="Enemies/npcNode25D2" unique_id=1659490810 node_paths=PackedStringArray("encounter_radius")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.1, -10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0.1, -5)
 script = ExtResource("10_5a1lb")
-encounter_radius = NodePath("../Area3D")
+encounter_radius = NodePath("Area3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/npcNode25D2/npcMath25D" unique_id=1301510201]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 shape = SubResource("BoxShape3D_wjc5r")
+
+[node name="Area3D" type="Area3D" parent="Enemies/npcNode25D2/npcMath25D" unique_id=1228340322]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0.13292885, 0.9985255, -0.010791779)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/npcNode25D2/npcMath25D/Area3D" unique_id=1200241932]
+shape = SubResource("BoxShape3D_yxyjp")
 
 [node name="slimeSprite" type="Sprite2D" parent="Enemies/npcNode25D2" unique_id=1830379501]
 scale = Vector2(0.1, 0.1)
@@ -425,24 +437,21 @@ texture = ExtResource("13_m3xyj")
 
 [node name="EnemyData" type="Node" parent="Enemies/npcNode25D2" unique_id=1006622561 node_paths=PackedStringArray("battle_sprite", "parent_math")]
 script = ExtResource("12_yxyjp")
-battle_words = Array[String](["pregunta", "perfecto", "cuaderno"])
+battle_words = Array[String](["pregunta", "perfecto", "cuaderno", "estrella", "estudiar"])
 word_prompts = {
 "cuaderno": "Collection of papers people write in",
+"estrella": "twinkle twinkle little __?",
+"estudiar": "Students do this to improve their scores.",
 "perfecto": "Something done with 0 errors",
 "pregunta": "Can I ask you a __?"
 }
+reveal_strategy = Array[int]([7, 3, 8, 1, 6, 2, 4, 5])
 max_hp = 200.0
 attack_damage = 10.0
-reveal_damage = 15.0
+reveal_damage = 20.0
 num_chars = 8.0
 battle_sprite = NodePath("../slimeSprite")
 parent_math = NodePath("../npcMath25D")
-
-[node name="Area3D" type="Area3D" parent="Enemies/npcNode25D2" unique_id=1228340322]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 20.132929, 1.0985255, -10.010792)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/npcNode25D2/Area3D" unique_id=1200241932]
-shape = SubResource("BoxShape3D_yxyjp")
 
 [node name="finalEnemy" type="Node2D" parent="Enemies" unique_id=924689030]
 z_index = -3972
@@ -461,26 +470,32 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 shape = SubResource("BoxShape3D_wjc5r")
 
 [node name="finalSprite" type="Sprite2D" parent="Enemies/finalEnemy" unique_id=1570877957]
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("13_m3xyj")
+scale = Vector2(4, 4)
+texture = ExtResource("14_4s0j7")
 
 [node name="EnemyData" type="Node" parent="Enemies/finalEnemy" unique_id=2035928076 node_paths=PackedStringArray("battle_sprite", "parent_math")]
 script = ExtResource("12_yxyjp")
-battle_words = Array[String](["pregunta", "perfecto", "cuaderno"])
+battle_words = Array[String](["presidente", "importante", "dificultad", "aeropuerto", "television", "dormitorio", "concentrar"])
 word_prompts = {
-"cuaderno": "Collection of papers people write in",
-"perfecto": "Something done with 0 errors",
-"pregunta": "Can I ask you a __?"
+"aeropuerto": "A place where planes arrive.",
+"concentrar": "Other word for focus - lock in!",
+"dificultad": "This was definently a difficulty spike!",
+"dormitorio": "What rooms are in a residence hall?",
+"importante": "A very significant word in the previous prompt.",
+"presidente": "A really important person in the United States.",
+"television": "Can we watch TV?"
 }
-max_hp = 200.0
+reveal_strategy = Array[int]([10, 1, 2, 9, 8, 3, 4, 7, 6, 5])
+max_hp = 300.0
 attack_damage = 10.0
-reveal_damage = 15.0
-num_chars = 8.0
+reveal_damage = 25.0
+num_guesses = 4.0
+num_chars = 10.0
 battle_sprite = NodePath("../finalSprite")
 parent_math = NodePath("../npcMath25D")
 
 [node name="Area3D" type="Area3D" parent="Enemies/finalEnemy" unique_id=1613993173]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 20.132929, 1.0985255, -10.010792)
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 89.82576, 2.1500173, -5.319467)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/finalEnemy/Area3D" unique_id=693899235]
 shape = SubResource("BoxShape3D_yxyjp")
@@ -515,6 +530,17 @@ script = ExtResource("16_m3xyj")
 
 [node name="ItemData" type="Node" parent="Items/itemNode25D" unique_id=97347142]
 script = ExtResource("16_nvsi0")
+amountHealed = 15.0
+message = "Picked up a strawberry. 
+Some say it could be a type of \"fruta.\" 
+Increased your max HP by 15."
+
+[node name="Label" type="Label" parent="Items/itemNode25D" unique_id=1497741846]
+z_index = 100
+offset_right = 40.0
+offset_bottom = 23.0
+horizontal_alignment = 1
+script = ExtResource("18_234ca")
 
 [node name="itemNode25D2" type="Node2D" parent="Items" unique_id=437496746]
 z_index = -3972
@@ -544,8 +570,57 @@ script = ExtResource("16_m3xyj")
 
 [node name="ItemData" type="Node" parent="Items/itemNode25D2" unique_id=1659507562]
 script = ExtResource("16_nvsi0")
-amountHealed = 50.0
-message = "You picked up a fruit! Legend says, they call it \"fruta\""
+amountHealed = 25.0
+message = "Picked up a banana.
+It's ripeness is \"perfecto.\"
+Increased your max HP by 25."
+
+[node name="Label" type="Label" parent="Items/itemNode25D2" unique_id=761037708]
+z_index = 100
+offset_right = 40.0
+offset_bottom = 23.0
+horizontal_alignment = 1
+script = ExtResource("18_234ca")
+
+[node name="itemNode25D3" type="Node2D" parent="Items" unique_id=258358815]
+z_index = -3972
+position = Vector2(1280, -1335.0176)
+script = ExtResource("4")
+spatial_position = Vector3(40, 1, -58)
+metadata/_custom_type_script = "uid://cevosywpf4s37"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Items/itemNode25D3" unique_id=1540615649]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 40, 1, -58)
+script = ExtResource("14_v6r1c")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Items/itemNode25D3/StaticBody3D" unique_id=1661253760]
+shape = SubResource("BoxShape3D_68kri")
+
+[node name="Area3D" type="Area3D" parent="Items/itemNode25D3/StaticBody3D" unique_id=1120264119]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Items/itemNode25D3/StaticBody3D/Area3D" unique_id=423822085]
+shape = SubResource("BoxShape3D_yxyjp")
+
+[node name="itemSprite" type="Sprite2D" parent="Items/itemNode25D3" unique_id=1432164874]
+z_index = 1
+scale = Vector2(3, 3)
+texture = ExtResource("15_ev2dk")
+script = ExtResource("16_m3xyj")
+
+[node name="ItemData" type="Node" parent="Items/itemNode25D3" unique_id=347207018]
+script = ExtResource("16_nvsi0")
+amountHealed = 100.0
+message = "That was a good watermelon!
+You'll \"recomendar\" someone to try it next time.
+Increased your max HP by 100."
+
+[node name="Label" type="Label" parent="Items/itemNode25D3" unique_id=1748074789]
+z_index = 100
+offset_right = 40.0
+offset_bottom = 23.0
+horizontal_alignment = 1
+script = ExtResource("18_234ca")
 
 [node name="mainFloor11" type="Node2D" parent="." unique_id=1411135497]
 z_index = -3992
@@ -604,6 +679,63 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("6")
 script = ExtResource("7")
 
+[node name="mainFloor13" type="Node2D" parent="mainFloor11" unique_id=445627149]
+z_index = -3992
+position = Vector2(1440, -1561.2917)
+script = ExtResource("4")
+spatial_position = Vector3(70, -1, -55)
+
+[node name="PlatformMath" type="StaticBody3D" parent="mainFloor11/mainFloor13" unique_id=1454653322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, -1, -55)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor11/mainFloor13/PlatformMath" unique_id=820787283]
+shape = SubResource("1")
+
+[node name="PlatformSprite" type="Sprite2D" parent="mainFloor11/mainFloor13" unique_id=1406439991]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="mainFloor11" type="Node2D" parent="mainFloor11/mainFloor13" unique_id=1496424302]
+z_index = -3976
+position = Vector2(-480, -113.137085)
+script = ExtResource("4")
+spatial_position = Vector3(55, -1, -60)
+
+[node name="PlatformMath" type="StaticBody3D" parent="mainFloor11/mainFloor13/mainFloor11" unique_id=1910150009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, -1, -60)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor11/mainFloor13/mainFloor11/PlatformMath" unique_id=1320976705]
+shape = SubResource("1")
+
+[node name="PlatformSprite" type="Sprite2D" parent="mainFloor11/mainFloor13/mainFloor11" unique_id=2137576881]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
+[node name="mainFloor12" type="Node2D" parent="mainFloor11/mainFloor13" unique_id=166328117]
+z_index = -3976
+position = Vector2(-960, -113.137085)
+script = ExtResource("4")
+spatial_position = Vector3(40, -1, -60)
+
+[node name="PlatformMath" type="StaticBody3D" parent="mainFloor11/mainFloor13/mainFloor12" unique_id=441598575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -1, -60)
+collision_layer = 1048575
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mainFloor11/mainFloor13/mainFloor12/PlatformMath" unique_id=1555743596]
+shape = SubResource("1")
+
+[node name="PlatformSprite" type="Sprite2D" parent="mainFloor11/mainFloor13/mainFloor12" unique_id=1926828040]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+script = ExtResource("7")
+
 [node name="BIGPLATFORM" type="Node2D" parent="." unique_id=629580508]
 z_index = -4000
 position = Vector2(2880, 0)
@@ -625,8 +757,13 @@ script = ExtResource("7")
 
 [connection signal="picked_up" from="Items/itemNode25D/ItemData" to="." method="_on_item_data_picked_up"]
 [connection signal="picked_up" from="Items/itemNode25D/ItemData" to="Items/itemNode25D/itemSprite" method="_on_item_data_picked_up"]
+[connection signal="picked_up" from="Items/itemNode25D/ItemData" to="Items/itemNode25D/Label" method="_on_item_data_picked_up"]
 [connection signal="picked_up" from="Items/itemNode25D2/ItemData" to="." method="_on_item_data_picked_up"]
 [connection signal="picked_up" from="Items/itemNode25D2/ItemData" to="Items/itemNode25D2/itemSprite" method="_on_item_data_picked_up"]
+[connection signal="picked_up" from="Items/itemNode25D2/ItemData" to="Items/itemNode25D2/Label" method="_on_item_data_picked_up"]
+[connection signal="picked_up" from="Items/itemNode25D3/ItemData" to="." method="_on_item_data_picked_up"]
+[connection signal="picked_up" from="Items/itemNode25D3/ItemData" to="Items/itemNode25D3/itemSprite" method="_on_item_data_picked_up"]
+[connection signal="picked_up" from="Items/itemNode25D3/ItemData" to="Items/itemNode25D3/Label" method="_on_item_data_picked_up"]
 
 [editable path="Overlay"]
 [editable path="Player25D"]

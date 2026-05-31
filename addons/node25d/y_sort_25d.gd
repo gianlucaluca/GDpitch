@@ -38,6 +38,7 @@ func sort():
 	for n in parent_children:
 		if n.get_class() == "Node2D":
 			node25d_nodes.append(n)
+			#print("sorting node: ", n.name, " valid: ", is_instance_valid(n)) 
 	node25d_nodes.sort_custom(Callable(Node25D, &"y_sort_slight_xz"))
 
 	var z_index = -4000
