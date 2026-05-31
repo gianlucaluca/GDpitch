@@ -25,6 +25,10 @@ run/main_scene="res://assets/demo_scene.tscn"
 config/features=PackedStringArray("4.6")
 config/icon="res://icon.webp"
 
+[autoload]
+
+TransitionLayer="*uid://dwpceaw1vjde0"
+
 [display]
 
 window/size/viewport_width=2560
