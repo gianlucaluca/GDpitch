@@ -7,8 +7,8 @@ const BASE_DAMAGE := 50.0
 @export var wordle_ui: WordleBattleUI
 
 var enemy: EnemyData
-var player_hp := 100.0
-var player_max := 100.0
+var player_hp : float = 0
+var player_max : float = 0
 var enemy_hp := 100.0
 var enemy_max := 100.0
 
@@ -21,15 +21,20 @@ func _ready() -> void:
 	wordle_manager.out_of_guesses.connect(_on_out_of_guesses)
 
 
-func start_battle(new_enemy: EnemyData) -> void:
+func start_battle(new_enemy: EnemyData, player: PlayerData) -> void:
 	enemy = new_enemy
 	enemy_hp = enemy.max_hp
 	enemy_max = enemy.max_hp
+	
+	player_max = player.max_hp
+	player_hp = player.curr_hp
+	
 	_start_word(enemy.next_word())
 
 
 func _start_word(word: String) -> void:
-	wordle_manager.start(word)
+	wordle_manager.start(word, enemy)
+	wordle_ui.setup()
 	wordle_ui.reset()
 	wordle_ui.set_prompt(enemy.get_prompt(word))
 	wordle_ui.update_hud(enemy_hp, enemy_max, player_hp, player_max)
@@ -37,7 +42,7 @@ func _start_word(word: String) -> void:
 
 func _on_guess_evaluated(_results: Array) -> void:
 	var greens := wordle_manager.count_greens()
-	var damage := (float(greens) / WordleManager.WORD_LENGTH) * BASE_DAMAGE
+	var damage := (float(greens) / wordle_manager.word_length) * BASE_DAMAGE
 	enemy_hp = maxf(enemy_hp - damage, 0.0)
 	wordle_ui.update_hud(enemy_hp, enemy_max, player_hp, player_max)
 	wordle_ui.show_banner("You dealt %.0f damage!" % damage)
@@ -63,13 +68,14 @@ func _enemy_turn() -> void:
 	wordle_ui.update_hud(enemy_hp, enemy_max, player_hp, player_max)
 
 	if player_hp <= 0.0:
-		await get_tree().create_timer(0.8).timeout
+		await get_tree().create_timer(3).timeout
+		wordle_ui.show_banner("You lost...")
 		battle_ended.emit(false)
 
 
 func _on_word_solved() -> void:
 	wordle_ui.show_banner("Word solved! Moving on...")
-	await get_tree().create_timer(1.2).timeout
+	await get_tree().create_timer(2).timeout
 	var next := enemy.next_word()
 	if next.is_empty():
 		battle_ended.emit(true)
@@ -78,8 +84,8 @@ func _on_word_solved() -> void:
 
 
 func _on_out_of_guesses() -> void:
-	wordle_ui.show_banner("Out of guesses! The word was %s." % wordle_manager.secret_word)
-	await get_tree().create_timer(1.5).timeout
+	wordle_ui.show_banner("Out of guesses!")
+	await get_tree().create_timer(2).timeout
 	var next := enemy.next_word()
 	if next.is_empty():
 		battle_ended.emit(enemy_hp <= 0.0)

@@ -1,10 +1,10 @@
 class_name WordleBattleUI
 extends CanvasLayer
 
-const WORD_LENGTH := 5
-const MAX_GUESSES := 6
+var WORD_LENGTH : int
+var MAX_GUESSES : int
 
-# Tile colors — swap these for your theme
+# Tile colors
 const COLOR_CORRECT  := Color("1D9E75")
 const COLOR_PRESENT  := Color("BA7517")
 const COLOR_ABSENT   := Color("444441")
@@ -13,10 +13,11 @@ const COLOR_FILLED   := Color("2e2e2e")
 
 @onready var tile_grid: GridContainer = $Root/TileGrid
 @onready var banner: Label            = $Root/Banner
-@onready var enemy_hp_bar: ProgressBar = $Root/HUD/EnemyHPBar
-@onready var player_hp_bar: ProgressBar = $Root/HUD/PlayerHPBar
+@onready var enemy_hp_bar: ProgressBar = $EnemyHPBar
+@onready var player_hp_bar: ProgressBar = $PlayerHPBar
 
 @export var wordle_manager: WordleManager
+@export var enemy_sprite: Sprite2D
 
 # [row][col] → Panel node
 var tiles: Array[Array] = []
@@ -37,11 +38,26 @@ func _ready() -> void:
 	# causes errors
 	#focus_mode = Control.FOCUS_ALL
 	#$Root.grab_focus()
-	_build_tile_grid()
-	
 	wordle_manager.guess_evaluated.connect(_on_guess_evaluated)
 	set_process_unhandled_key_input(true)
 
+func setup() -> void:
+	WORD_LENGTH = wordle_manager.word_length
+	MAX_GUESSES = wordle_manager.max_guesses
+	print(enemy_sprite.get_texture())
+	enemy_sprite.set_texture(wordle_manager.enemy_sprite.get_texture())
+	print(enemy_sprite.get_texture())
+	for child in tile_grid.get_children():
+		child.queue_free()
+	tiles.clear()
+	_build_tile_grid()
+	
+	await get_tree().process_frame  # wait for layout to settle
+	
+	#background wordle box texture (transparent black box for now)
+	var bg := $TextBG
+	bg.position = $Root.position
+	bg.size = $Root.size
 
 # ── Input ────────────────────────────────────────────────
 

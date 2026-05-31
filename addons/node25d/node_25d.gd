@@ -5,6 +5,7 @@
 extends Node2D
 class_name Node25D
 
+signal was_Defeated
 
 # SCALE is the number of 2D units in one 3D unit. Ideally, but not necessarily, an integer.
 const SCALE = 32

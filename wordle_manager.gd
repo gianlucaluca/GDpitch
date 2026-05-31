@@ -1,8 +1,9 @@
 class_name WordleManager
 extends Node
 
-const WORD_LENGTH := 5
-const MAX_GUESSES := 6
+var word_length : int
+var max_guesses : int
+var enemy_sprite : Sprite2D
 
 enum LetterResult { ABSENT, PRESENT, CORRECT }
 
@@ -19,7 +20,10 @@ signal word_solved()
 signal out_of_guesses()
 
 
-func start(word: String) -> void:
+func start(word: String, enemy: EnemyData) -> void:
+	word_length = enemy.num_chars
+	max_guesses = enemy.num_guesses
+	enemy_sprite = enemy.battle_sprite
 	secret_word = word.to_upper()
 	guesses.clear()
 	current_guess.clear()
@@ -28,7 +32,7 @@ func start(word: String) -> void:
 
 
 func add_letter(letter: String) -> void:
-	if current_guess.size() < WORD_LENGTH and not is_solved:
+	if current_guess.size() < word_length and not is_solved:
 		current_guess.append(letter)
 
 
@@ -38,7 +42,7 @@ func delete_letter() -> void:
 
 
 func submit_guess() -> bool:
-	if current_guess.size() != WORD_LENGTH or is_solved:
+	if current_guess.size() != word_length or is_solved:
 		return false
 
 	var guess := "".join(current_guess)
@@ -51,7 +55,7 @@ func submit_guess() -> bool:
 	if guess == secret_word:
 		is_solved = true
 		word_solved.emit()
-	elif guesses.size() >= MAX_GUESSES:
+	elif guesses.size() >= max_guesses:
 		out_of_guesses.emit()
 
 	return true
@@ -59,19 +63,19 @@ func submit_guess() -> bool:
 
 func evaluate(guess: String) -> Array:
 	var results: Array = []
-	results.resize(WORD_LENGTH)
+	results.resize(word_length)
 	results.fill(LetterResult.ABSENT)
 
 	var unmatched := {}
-	for i in WORD_LENGTH:
+	for i in word_length:
 		if guess[i] != secret_word[i]:
 			unmatched[secret_word[i]] = unmatched.get(secret_word[i], 0) + 1
 
-	for i in WORD_LENGTH:
+	for i in word_length:
 		if guess[i] == secret_word[i]:
 			results[i] = LetterResult.CORRECT
 
-	for i in WORD_LENGTH:
+	for i in word_length:
 		if results[i] == LetterResult.CORRECT:
 			continue
 		if unmatched.get(guess[i], 0) > 0:
@@ -86,7 +90,7 @@ func count_greens() -> int:
 		return 0
 	var last : String = guesses.back()
 	var count := 0
-	for i in WORD_LENGTH:
+	for i in word_length:
 		if last[i] == secret_word[i]:
 			count += 1
 	return count
@@ -94,7 +98,7 @@ func count_greens() -> int:
 
 func enemy_reveal(strategy_positions: Array[int]) -> int:
 	var unrevealed: Array[int] = []
-	for i in WORD_LENGTH:
+	for i in word_length:
 		if not revealed_positions.has(i):
 			unrevealed.append(i)
 
