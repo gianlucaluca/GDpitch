@@ -397,7 +397,7 @@ texture = ExtResource("11_234ca")
 
 [node name="EnemyData" type="Node" parent="Enemies/npcNode25D" unique_id=2098366170 node_paths=PackedStringArray("battle_sprite", "parent_math")]
 script = ExtResource("12_yxyjp")
-battle_words = Array[String](["fruta", "libro", "torta", "comer"])
+battle_words = Array[String](["comer", "torta", "fruta", "libro", "robot"])
 word_prompts = {
 "comer": "I'm hungry! Can you finish the battle?",
 "fruta": "A type of food that is usually grown and sweet.",
@@ -437,7 +437,7 @@ texture = ExtResource("13_m3xyj")
 
 [node name="EnemyData" type="Node" parent="Enemies/npcNode25D2" unique_id=1006622561 node_paths=PackedStringArray("battle_sprite", "parent_math")]
 script = ExtResource("12_yxyjp")
-battle_words = Array[String](["pregunta", "perfecto", "cuaderno", "estrella", "estudiar"])
+battle_words = Array[String](["estudiar", "pregunta", "perfecto", "cuaderno", "estrella"])
 word_prompts = {
 "cuaderno": "Collection of papers people write in",
 "estrella": "twinkle twinkle little __?",
@@ -475,7 +475,7 @@ texture = ExtResource("14_4s0j7")
 
 [node name="EnemyData" type="Node" parent="Enemies/finalEnemy" unique_id=2035928076 node_paths=PackedStringArray("battle_sprite", "parent_math")]
 script = ExtResource("12_yxyjp")
-battle_words = Array[String](["presidente", "importante", "dificultad", "aeropuerto", "television", "dormitorio", "concentrar"])
+battle_words = Array[String](["concentrar", "presidente", "importante", "dificultad", "aeropuerto", "television", "dormitorio"])
 word_prompts = {
 "aeropuerto": "A place where planes arrive.",
 "concentrar": "Other word for focus - lock in!",
